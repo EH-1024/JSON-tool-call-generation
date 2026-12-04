@@ -1,0 +1,10 @@
+# Tested with the versions in brackets.
+pandas>=2.2            # (3.1.2)
+scikit-learn>=1.5      # (1.9.1)
+huggingface_hub>=1.0   # (2.5.0)
+torch>=2.5             # (2.15.0)
+transformers>=5.26     # (5.26.0) uses transformers 5 argument names (warmup_steps, train_sampling_strategy)
+peft>=0.22             # (0.22.0)
+accelerate>=1.0        # (1.16.0) required by the transformers Trainer
+matplotlib>=3.8        # (3.11.2)
+jupyter
