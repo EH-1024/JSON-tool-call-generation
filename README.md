@@ -97,14 +97,17 @@ Restart the kernel before section 2 if section 1 was run in the same session: se
 The raw model output is scored as-is, with no cleanup:
 
 | metric | passes when |
-|---|---|
-| strict parse | `json.loads(output)` succeeds |
-| valid call list | the output is a JSON array of `{"name": ..., "arguments": {...}}` objects |
-| schema valid | every function exists in the given tools, every argument exists for it, and its type matches |
-| exact match | the calls equal the reference (order of parallel calls ignored) |
-| lenient match | exact match after extracting the JSON array from surrounding text: is the *content* right even when the format is not |
+| :--- | :--- |
+| **strict parse** | `json.loads(output)` succeeds |
+| **valid call list** | the output is a JSON array of `{"name": ..., "arguments": {...}}` objects |
+| **schema valid** | every function exists in the given tools, every argument exists for it, and its type matches |
+| **exact match** | the calls equal the reference (order of parallel calls ignored) |
+| **lenient match** | exact match after extracting the JSON array from surrounding text: is the content right even when the format is not |
+| **tool selection F1** | multiset F1 over predicted vs. reference function names (ignoring arguments) |
+| **field exact accuracy** | fraction of `(call_idx, tool, arg_key)` fields whose values match the reference exactly |
+| **field soft similarity** | partial-credit field score using numeric tolerance (`abs(pred - ref) < 1e-6`) and normalized string similarity (`SequenceMatcher`) |
 
-Each output is also assigned one outcome for error analysis (correct, wrong call, schema error, not a call list, extra text, Markdown fence, invalid JSON).
+Each output is also assigned one outcome for error analysis (`correct`, `wrong call`, `schema error`, `not a call list`, `extra text`, `Markdown fence`, `invalid JSON`).
 
 About 1% of the reference answers do not pass the schema check themselves, because of noise in the dataset (e.g. `"x": "math.pi / 2"` for a float argument), so exact match does not require schema validity.
 
